@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ÀLEX RUZAFA | Osteopatía y Fisioterapia en Inca, Mallorca</title>
+  <meta name="description" content="Àlex Ruzafa - Osteópata y Fisioterapeuta en Inca, Mallorca. Tratamiento integrativo con osteopatía, fisioterapia, posturología y PNI. ⭐ 5/5 en Google.">
+  <meta property="og:title" content="ÀLEX RUZAFA | Osteopatía y Fisioterapia en Mallorca">
+  <meta property="og:description" content="Abordaje integrativo para tu bienestar. Osteopatía, Fisioterapia, Posturología y PNI en Inca, Mallorca.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="logoalex.png">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:      #17A697;
+      --teal-dark: #0D7A6B;
+      --teal-light:#E8F7F5;
+      --teal-mid:  rgba(23,166,151,.12);
+      --white:     #FFFFFF;
+      --gray:      #F5F5F5;
+      --text:      #2C3E35;
+      --muted:     #6B7B76;
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'Inter', system-ui, sans-serif;
+      --r:         14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { max-width: 100%; height: auto; }
+    a   { text-decoration: none; color: inherit; }
+    button { cursor: pointer; font-family: var(--sans); border: none; background: none; outline: none; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── DIVIDER ── */
+    .section-divider {
+      width: 60px; height: 2px; background: var(--teal);
+      margin: 0 auto 40px; border-radius: 2px;
+    }
+
+    /* ── SECTION TITLES ── */
+    .section-eyebrow {
+      font-family: var(--sans); font-size: .72rem; font-weight: 600;
+      letter-spacing: 3px; text-transform: uppercase; color: var(--teal);
+      margin-bottom: 12px; text-align: center;
+    }
+    .section-title {
+      font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600; text-align: center; color: var(--text);
+      line-height: 1.15; margin-bottom: 14px;
+    }
+    .section-sub {
+      text-align: center; font-size: .98rem; color: var(--muted);
+      max-width: 560px; margin: 0 auto 48px; line-height: 1.7;
+    }
+
+    /* ── NAVBAR ── */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(255,255,255,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23,166,151,.15);
+      padding: 0 40px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px;
+      transition: box-shadow .3s;
+    }
+    .navbar.scrolled { box-shadow: 0 4px 24px rgba(0,0,0,.07); }
+    .nav-logo img { height: 44px; object-fit: contain; }
+    .nav-links { display: flex; gap: 32px; list-style: none; align-items: center; }
+    .nav-links a {
+      font-size: .88rem; font-weight: 500; color: var(--teal-dark);
+      letter-spacing: .3px; transition: color .2s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+      height: 1.5px; background: var(--teal); transform: scaleX(0);
+      transition: transform .25s ease; transform-origin: left;
+    }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-cta {
+      background: var(--teal); color: var(--white) !important;
+      padding: 9px 22px; border-radius: 50px; font-weight: 600 !important;
+      transition: background .2s, transform .2s !important;
+    }
+    .nav-cta::after { display: none !important; }
+    .nav-cta:hover  { background: var(--teal-dark) !important; transform: translateY(-1px); }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px;
+    }
+    .hamburger span {
+      display: block; width: 24px; height: 2px; background: var(--teal-dark);
+      border-radius: 2px; transition: .3s;
+    }
+    .hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+    .mobile-menu {
+      display: none; position: fixed; top: 70px; left: 0; right: 0;
+      background: var(--white); border-bottom: 1px solid rgba(23,166,151,.15);
+      padding: 20px 24px; z-index: 999;
+      box-shadow: 0 8px 32px rgba(0,0,0,.08);
+    }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a {
+      display: block; padding: 13px 0; font-size: .95rem; font-weight: 500;
+      color: var(--teal-dark); border-bottom: 1px solid rgba(23,166,151,.1);
+    }
+    .mobile-menu a:last-child { border-bottom: none; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative; min-height: 100vh; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-video {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(160deg, rgba(13,122,107,.55) 0%, rgba(23,166,151,.38) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2; text-align: center; padding: 120px 24px 80px;
+      max-width: 760px;
+    }
+    .hero-eyebrow {
+      font-size: .78rem; font-weight: 600; letter-spacing: 4px;
+      text-transform: uppercase; color: rgba(255,255,255,.8);
+      margin-bottom: 16px; animation: fadeUp .8s .1s both;
+    }
+    .hero h1 {
+      font-family: var(--serif); font-size: clamp(3rem, 9vw, 6rem);
+      font-weight: 600; color: var(--white); line-height: 1;
+      margin-bottom: 16px; animation: fadeUp .8s .25s both;
+      letter-spacing: 2px;
+    }
+    .hero-sub {
+      font-family: var(--serif); font-size: clamp(1.1rem, 3vw, 1.5rem);
+      font-style: italic; color: rgba(255,255,255,.92);
+      margin-bottom: 12px; animation: fadeUp .8s .4s both;
+    }
+    .hero-tag {
+      font-size: .88rem; color: rgba(255,255,255,.75);
+      margin-bottom: 40px; animation: fadeUp .8s .55s both; letter-spacing: .3px;
+    }
+    .btn-hero {
+      display: inline-block; background: var(--white); color: var(--teal-dark);
+      font-weight: 700; font-size: .95rem; padding: 16px 40px; border-radius: 50px;
+      box-shadow: 0 8px 32px rgba(0,0,0,.2);
+      transition: transform .2s, box-shadow .2s;
+      animation: fadeUp .8s .7s both; letter-spacing: .3px;
+    }
+    .btn-hero:hover { transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+
+    /* SVG wave */
+    .hero-wave {
+      position: absolute; bottom: -1px; left: 0; right: 0; z-index: 2;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    /* ── SERVICIOS ── */
+    #servicios { background: var(--white); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--white); border: 1px solid rgba(23,166,151,.18);
+      border-radius: 18px; padding: 32px 28px;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+    }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 48px rgba(23,166,151,.12);
+      border-color: var(--teal);
+    }
+    .service-icon {
+      width: 48px; height: 48px; background: var(--teal-light);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 18px;
+    }
+    .service-card h3 {
+      font-family: var(--serif); font-size: 1.2rem; font-weight: 600;
+      color: var(--teal-dark); margin-bottom: 8px;
+    }
+    .service-card p { font-size: .88rem; color: var(--muted); line-height: 1.7; }
+
+    /* ── SOBRE ÀLEX ── */
+    #sobre { background: var(--teal); }
+    #sobre .section-eyebrow { color: rgba(255,255,255,.75); }
+    #sobre .section-title { color: #fff; }
+    #sobre .section-divider { background: rgba(255,255,255,.4); }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center;
+    }
+    .about-img img {
+      width: 100%; border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.25);
+      object-fit: cover; aspect-ratio: 4/5;
+    }
+    .about-text .section-eyebrow { text-align: left; }
+    .about-text .section-title   { text-align: left; }
+    .about-text p {
+      font-size: .97rem; color: rgba(255,255,255,.85); line-height: 1.85; margin-bottom: 28px;
+    }
+    .about-badges { display: flex; flex-wrap: wrap; gap: 10px; }
+    .about-badge {
+      background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.35);
+      border-radius: 50px; padding: 7px 16px; font-size: .78rem;
+      font-weight: 600; color: #fff; letter-spacing: .2px;
+    }
+
+    /* ── CENTRO ── */
+    #centro { background: var(--white); }
+    .centro-img {
+      width: 100%; height: 420px; object-fit: cover;
+      border-radius: 20px; margin-bottom: 36px;
+      box-shadow: 0 12px 40px rgba(0,0,0,.08);
+    }
+    .centro-text {
+      max-width: 680px; margin: 0 auto; text-align: center;
+      font-size: .97rem; color: var(--muted); line-height: 1.85;
+    }
+
+    /* ── RESEÑAS CARRUSEL ── */
+    #resenas { background: var(--gray); overflow: hidden; }
+    .carousel-track-wrap {
+      overflow: hidden; position: relative; padding: 8px 0;
+    }
+    .carousel-track-wrap::before,
+    .carousel-track-wrap::after {
+      content: ''; position: absolute; top: 0; bottom: 0; width: 80px; z-index: 2; pointer-events: none;
+    }
+    .carousel-track-wrap::before { left: 0; background: linear-gradient(to right, var(--gray), transparent); }
+    .carousel-track-wrap::after  { right: 0; background: linear-gradient(to left,  var(--gray), transparent); }
+
+    .carousel-track {
+      display: flex; gap: 24px;
+      animation: scrollTrack 40s linear infinite;
+      width: max-content;
+    }
+    .carousel-track:hover { animation-play-state: paused; }
+
+    @keyframes scrollTrack {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .review-card {
+      background: var(--white); border: 1px solid rgba(23,166,151,.15);
+      border-radius: 16px; padding: 28px 28px; width: 340px; flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,.04);
+    }
+    .review-stars { color: var(--teal); font-size: 1rem; margin-bottom: 10px; letter-spacing: 2px; }
+    .review-text  { font-size: .88rem; color: var(--muted); line-height: 1.75; margin-bottom: 16px; font-style: italic; }
+    .review-name  { font-weight: 600; font-size: .85rem; color: var(--teal-dark); }
+
+    /* ── HORARIOS ── */
+    #horarios { background: var(--white); }
+    .schedule-table { max-width: 560px; margin: 0 auto 32px; }
+    .schedule-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 28px; border-bottom: 1px solid rgba(23,166,151,.1);
+    }
+    .schedule-row:first-child { border-top: 1px solid rgba(23,166,151,.1); }
+    .schedule-row.open  { background: var(--teal-light); border-radius: 0; }
+    .schedule-day   { font-weight: 600; font-size: .92rem; color: var(--text); }
+    .schedule-hours { font-size: .92rem; color: var(--teal-dark); font-weight: 600; }
+    .schedule-row.closed .schedule-hours { color: var(--muted); font-weight: 400; }
+    .schedule-note {
+      text-align: center; font-size: .88rem; color: var(--muted); line-height: 1.7;
+      max-width: 480px; margin: 0 auto;
+    }
+    .schedule-note a { color: var(--teal); font-weight: 600; }
+
+    /* ── CONTACTO ── */
+    #contacto { background: var(--gray); }
+    .contact-btns {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-bottom: 52px;
+    }
+    .btn-teal {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--teal); color: var(--white);
+      font-weight: 600; font-size: .95rem; padding: 16px 36px; border-radius: 50px;
+      transition: background .2s, transform .2s;
+      box-shadow: 0 6px 24px rgba(23,166,151,.3);
+    }
+    .btn-teal:hover { background: var(--teal-dark); transform: translateY(-2px); }
+    .btn-outline-teal {
+      display: inline-flex; align-items: center; gap: 10px;
+      border: 2px solid var(--teal); color: var(--teal);
+      font-weight: 600; font-size: .95rem; padding: 14px 36px; border-radius: 50px;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .btn-outline-teal:hover { background: var(--teal); color: var(--white); transform: translateY(-2px); }
+
+    .contact-info-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px; max-width: 700px; margin: 0 auto 48px;
+    }
+    .contact-item {
+      background: var(--white); border-radius: 16px; padding: 24px;
+      text-align: center; border: 1px solid rgba(23,166,151,.15);
+    }
+    .contact-item-icon { font-size: 1.6rem; margin-bottom: 8px; }
+    .contact-item h4 { font-size: .8rem; text-transform: uppercase; letter-spacing: .5px; color: var(--muted); margin-bottom: 6px; }
+    .contact-item p  { font-size: .92rem; font-weight: 600; color: var(--teal-dark); line-height: 1.5; }
+    .contact-item a  { color: var(--teal); }
+
+    .map-wrap {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 12px 40px rgba(0,0,0,.1);
+      max-width: 800px; margin: 0 auto;
+    }
+    .map-wrap iframe { display: block; width: 100%; height: 380px; border: none; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--white);
+      border-top: 3px solid var(--teal);
+      padding: 52px 24px 28px;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-logo img { height: 52px; object-fit: contain; margin-bottom: 14px; }
+    .footer-logo p   { font-size: .85rem; color: var(--muted); line-height: 1.6; }
+    .footer-col h4   { font-size: .78rem; text-transform: uppercase; letter-spacing: 1.5px; color: var(--teal); font-weight: 600; margin-bottom: 16px; }
+    .footer-col p, .footer-col a { font-size: .88rem; color: var(--muted); line-height: 2; display: block; }
+    .footer-col a:hover { color: var(--teal); }
+    .footer-bottom {
+      max-width: 1100px; margin: 0 auto;
+      border-top: 1px solid rgba(23,166,151,.12); padding-top: 20px;
+      text-align: center; font-size: .8rem; color: var(--muted);
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+      section { padding: 64px 20px; }
+      .navbar { padding: 0 20px; }
+      .schedule-row { padding: 14px 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <a class="nav-logo" href="#inicio">
+    <img src="logoalex.png" alt="Àlex Ruzafa">
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#sobre">Sobre Àlex</a></li>
+    <li><a href="#resenas">Reseñas</a></li>
+    <li><a href="#contacto" class="nav-cta">Reservar Cita</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#inicio"    onclick="closeMenu()">Inicio</a>
+  <a href="#servicios" onclick="closeMenu()">Servicios</a>
+  <a href="#sobre"     onclick="closeMenu()">Sobre Àlex</a>
+  <a href="#resenas"   onclick="closeMenu()">Reseñas</a>
+  <a href="#horarios"  onclick="closeMenu()">Horarios</a>
+  <a href="#contacto"  onclick="closeMenu()">Contacto · Reservar</a>
+</div>
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="inicio">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="hero-video.mp4" type="video/mp4">
+  </video>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Osteopatía · Fisioterapia · Mallorca</p>
+    <h1>ÀLEX RUZAFA</h1>
+    <p class="hero-sub">Osteopatía y Fisioterapia en Mallorca</p>
+    <p class="hero-tag">Abordaje integrativo para tu bienestar</p>
+    <a class="btn-hero" href="https://wa.me/34624560675?text=Hola%20Àlex%2C%20me%20gustaría%20reservar%20una%20cita%20para%20osteopatía%2Ffisioterapia" target="_blank">
+      Reservar Cita
+    </a>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ══ SERVICIOS ══ -->
+<section id="servicios">
+  <div class="container">
+    <p class="section-eyebrow reveal">Especialidades</p>
+    <h2 class="section-title reveal">Servicios Especializados</h2>
+    <p class="section-sub reveal">Soluciones integrativas para tu salud y bienestar</p>
+    <div class="section-divider reveal"></div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">🦴</div>
+        <h3>Osteopatía</h3>
+        <p>Diagnóstico y tratamiento del sistema musculoesquelético mediante técnicas manuales especializadas.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🤲</div>
+        <h3>Fisioterapia</h3>
+        <p>Rehabilitación y terapia del movimiento para recuperar funcionalidad y calidad de vida.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🏃</div>
+        <h3>Fisioterapia Deportiva</h3>
+        <p>Prevención y tratamiento de lesiones deportivas en atletas y deportistas de todos los niveles.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🧠</div>
+        <h3>Fisioterapia Neurológica</h3>
+        <p>Tratamiento especializado de patologías del sistema nervioso para mejorar la funcionalidad.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">💆</div>
+        <h3>Masaje Terapéutico</h3>
+        <p>Descontracturante, relajante y terapéutico personalizado según tus necesidades.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🧍</div>
+        <h3>Reeducación Postural</h3>
+        <p>Corrección de posturas y hábitos para prevenir lesiones y mejorar tu calidad de vida.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">👐</div>
+        <h3>Terapia Manual</h3>
+        <p>Técnicas manuales avanzadas para mejorar la movilidad y aliviar el dolor.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">📐</div>
+        <h3>Posturología</h3>
+        <p>Análisis profundo y corrección de la postura corporal para un equilibrio óptimo.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">🌿</div>
+        <h3>Psiconeuroinmunología (PNI)</h3>
+        <p>Abordaje integrativo mente-cuerpo-salud para una visión holística de tu bienestar.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SOBRE ÀLEX ══ -->
+<section id="sobre">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img reveal">
+        <img src="tratamiento.jpg" alt="Àlex Ruzafa - Osteópata y Fisioterapeuta">
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow reveal">Sobre el profesional</p>
+        <h2 class="section-title reveal">ÀLEX RUZAFA</h2>
+        <div class="section-divider reveal" style="margin:0 0 28px;"></div>
+        <p class="reveal">Soy Àlex Ruzafa y te acompaño a resolver tus problemas de salud a través de un abordaje integrativo. Con herramientas como la osteopatia, la fisioterapia, la posturología y la psiconeuroinmunología (PNI), ofrezco una perspectiva holística de tu salud.</p>
+        <p class="reveal">Mi pasión es ayudarte a recuperar tu bienestar y funcionalidad. Cada paciente es único, por eso personalizo cada tratamiento según tus necesidades específicas.</p>
+        <div class="about-badges reveal">
+          <span class="about-badge">⭐ 5/5 en Google</span>
+          <span class="about-badge">Especialista en Osteopatía</span>
+          <span class="about-badge">Tratamiento Integrativo</span>
+          <span class="about-badge">+10 años de experiencia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CENTRO ══ -->
+<section id="centro">
+  <div class="container">
+    <p class="section-eyebrow reveal">Nuestras instalaciones</p>
+    <h2 class="section-title reveal">Nuestro Espacio</h2>
+    <p class="section-sub reveal">Un lugar de confort y profesionalismo</p>
+    <div class="section-divider reveal"></div>
+    <img src="centro.jpg" alt="Centro de Fisioterapia Àlex Ruzafa" class="centro-img reveal">
+    <p class="centro-text reveal">El centro está diseñado para ofrecerte un ambiente de confort, profesionalismo y seguridad. Un espacio donde te sientes cuidado y donde cada detalle ha sido pensado para tu bienestar durante el tratamiento.</p>
+  </div>
+</section>
+
+<!-- ══ RESEÑAS ══ -->
+<section id="resenas" style="padding-bottom:90px;">
+  <div class="container" style="margin-bottom:48px;">
+    <p class="section-eyebrow reveal">Opiniones verificadas</p>
+    <h2 class="section-title reveal">Lo que dicen mis pacientes</h2>
+    <p class="section-sub reveal">⭐⭐⭐⭐⭐ &nbsp;5/5 en Google</p>
+    <div class="section-divider reveal"></div>
+  </div>
+
+  <div class="carousel-track-wrap">
+    <div class="carousel-track" id="carouselTrack">
+      <!-- Reviews duplicated for infinite loop -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Ayer fui porque tenía la escápula derecha muy fastidiada y muy probablemente con un nervio pinzado. Me atendió Alex y salí encantada. Trato profesional, tacto muy amoroso y verdadera presencia. Se nota que le apasiona su trabajo. Realmente fue lo que mi cuerpo necesitaba en ese momento."</p>
+        <p class="review-name">Eunice Orjalesa</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Recomendación 100%. He ido con una molestia en un pie y en una sesión ha mejorado un 90%. Iris es un 10 en amabilidad y profesionalidad. Me he sentido como en casa. Nos vemos pronto."</p>
+        <p class="review-name">Carlos Miralles</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Impresionante profesionalidad, me ha tratado para una citolumbalgia y cada vez que salía de su consulta, podía caminar bien. Alex vales cada céntimo que cobras. Recomendación al 100% para cualquier problema fisioterapeutico."</p>
+        <p class="review-name">Juan Kdo Ramis Roman</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Soy super contato con el trabajo fisioterapia de Alex. Soy un cliente durante años a Formentera. Perdoname mi Español, soy Aleman."</p>
+        <p class="review-name">Hansjoerg Ingelheimer</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"El mejor profesional que me ha tratado en todos los años que llevo yendo a fisioterapia. Te analiza en profundidad y te explica todo. Volveré sin duda!!!"</p>
+        <p class="review-name">Daniel Concepcion</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Un trato excelente, un gran profesional"</p>
+        <p class="review-name">Pedro Conchillo</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Un 10!!"</p>
+        <p class="review-name">Pedro Nicolau Ros</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Me dio una nueva perspectiva de mi cuerpo, me midió. Sientes que sabe exactamente lo que hace y por qué, y vuelvo a ser heterosexual, si es que se puede decir así. Vine desde el otro lado de la isla solo por él."</p>
+        <p class="review-name">Rainer Schulz</p>
+      </div>
+      <!-- Duplicate set for seamless loop -->
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Ayer fui porque tenía la escápula derecha muy fastidiada y muy probablemente con un nervio pinzado. Me atendió Alex y salí encantada. Trato profesional, tacto muy amoroso y verdadera presencia. Se nota que le apasiona su trabajo. Realmente fue lo que mi cuerpo necesitaba en ese momento."</p>
+        <p class="review-name">Eunice Orjalesa</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Recomendación 100%. He ido con una molestia en un pie y en una sesión ha mejorado un 90%. Iris es un 10 en amabilidad y profesionalidad. Me he sentido como en casa. Nos vemos pronto."</p>
+        <p class="review-name">Carlos Miralles</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Impresionante profesionalidad, me ha tratado para una citolumbalgia y cada vez que salía de su consulta, podía caminar bien. Alex vales cada céntimo que cobras. Recomendación al 100% para cualquier problema fisioterapeutico."</p>
+        <p class="review-name">Juan Kdo Ramis Roman</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Soy super contato con el trabajo fisioterapia de Alex. Soy un cliente durante años a Formentera. Perdoname mi Español, soy Aleman."</p>
+        <p class="review-name">Hansjoerg Ingelheimer</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"El mejor profesional que me ha tratado en todos los años que llevo yendo a fisioterapia. Te analiza en profundidad y te explica todo. Volveré sin duda!!!"</p>
+        <p class="review-name">Daniel Concepcion</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Un trato excelente, un gran profesional"</p>
+        <p class="review-name">Pedro Conchillo</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Un 10!!"</p>
+        <p class="review-name">Pedro Nicolau Ros</p>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Me dio una nueva perspectiva de mi cuerpo, me midió. Sientes que sabe exactamente lo que hace y por qué, y vuelvo a ser heterosexual, si es que se puede decir así. Vine desde el otro lado de la isla solo por él."</p>
+        <p class="review-name">Rainer Schulz</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ HORARIOS ══ -->
+<section id="horarios">
+  <div class="container">
+    <p class="section-eyebrow reveal">Disponibilidad</p>
+    <h2 class="section-title reveal">Horarios y Reservas</h2>
+    <div class="section-divider reveal"></div>
+    <div class="schedule-table reveal">
+      <div class="schedule-row open">
+        <span class="schedule-day">Lunes — Viernes</span>
+        <span class="schedule-hours">8:00 — 21:00</span>
+      </div>
+      <div class="schedule-row closed">
+        <span class="schedule-day">Sábado</span>
+        <span class="schedule-hours">Cerrado</span>
+      </div>
+      <div class="schedule-row closed">
+        <span class="schedule-day">Domingo</span>
+        <span class="schedule-hours">Cerrado</span>
+      </div>
+    </div>
+    <p class="schedule-note reveal">
+      Cita previa recomendada · Llámanos al <a href="tel:+34624560675">+34 624 56 06 75</a> o reserva por <a href="https://wa.me/34624560675" target="_blank">WhatsApp</a>
+    </p>
+  </div>
+</section>
+
+<!-- ══ CONTACTO ══ -->
+<section id="contacto">
+  <div class="container">
+    <p class="section-eyebrow reveal">Ponte en contacto</p>
+    <h2 class="section-title reveal">¿Listo para tu cita?</h2>
+    <p class="section-sub reveal">Contáctame para reservar tu sesión</p>
+    <div class="section-divider reveal"></div>
+
+    <div class="contact-btns reveal">
+      <a class="btn-teal" href="tel:+34624560675">📞 Llamar ahora</a>
+      <a class="btn-outline-teal" href="https://wa.me/34624560675?text=Hola%20Àlex%2C%20me%20gustaría%20reservar%20una%20cita" target="_blank">💬 WhatsApp</a>
+    </div>
+
+    <div class="contact-info-grid reveal">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <h4>Dirección</h4>
+        <p>Carrer Jaume Salord, 3<br>07300 Inca, Illes Balears</p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <h4>Teléfono</h4>
+        <p><a href="tel:+34624560675">+34 624 56 06 75</a></p>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📸</div>
+        <h4>Instagram</h4>
+        <p><a href="https://instagram.com/alexruzafasalut" target="_blank">@alexruzafasalut</a></p>
+      </div>
+    </div>
+
+    <div class="map-wrap reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3066.1!2d2.9103695!3d39.7194748!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMznCsDQzJzA5LjkiTiAywrA1NCczNy4zIkU!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses"
+        allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Ubicación Àlex Ruzafa - Inca, Mallorca">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="logoalex.png" alt="Àlex Ruzafa">
+      <p>Osteopatía y Fisioterapia integrativa<br>en Inca, Mallorca.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Contacto</h4>
+      <a href="tel:+34624560675">+34 624 56 06 75</a>
+      <a href="https://instagram.com/alexruzafasalut" target="_blank">@alexruzafasalut</a>
+      <span>Carrer Jaume Salord, 3<br>07300 Inca, Mallorca</span>
+    </div>
+    <div class="footer-col">
+      <h4>Horarios</h4>
+      <span>Lun — Vie: 8:00 – 21:00</span>
+      <span>Sáb – Dom: Cerrado</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2025 ÀLEX RUZAFA — Osteopatía y Fisioterapia en Mallorca · Inca, Illes Balears
+  </div>
+</footer>
+
+<script>
+  // ── NAVBAR SCROLL
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 20);
+  });
+
+  // ── MOBILE MENU
+  function toggleMenu() {
+    document.getElementById('hamburger').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+  function closeMenu() {
+    document.getElementById('hamburger').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+  }
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.navbar') && !e.target.closest('.mobile-menu')) closeMenu();
+  });
+
+  // ── SCROLL REVEAL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (Array.from(e.target.parentElement.querySelectorAll('.reveal')).indexOf(e.target) % 4) * 0.1 + 's';
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
